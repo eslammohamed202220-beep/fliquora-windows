@@ -1,0 +1,24 @@
+<Window x:Class="Fliquora.Desktop.Views.WelcomeWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Welcome to Fliquora" Width="650" Height="620" MinWidth="500" MinHeight="470" MaxWidth="760" MaxHeight="760" WindowStartupLocation="CenterScreen" Background="{DynamicResource SurfaceBrush}">
+ <Grid Margin="30,24"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Orientation="Horizontal" Margin="0,0,0,24"><Image Source="/Assets/fliquora.png" Width="30" Height="30" Margin="0,0,10,0"/><TextBlock Text="WELCOME TO FLIQUORA" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"/></StackPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,8,0">
+   <TextBlock Text="Let's try the real wheel." FontSize="31" FontWeight="SemiBold" TextWrapping="Wrap"/>
+   <TextBlock Text="Watch a sample photo turn into WebP, then try the same steps yourself. It uses the actual app and a real local file." TextWrapping="Wrap" FontSize="15" LineHeight="23" Foreground="{DynamicResource MutedBrush}" Margin="0,12,0,20"/>
+   <Border Style="{StaticResource Card}"><StackPanel>
+    <TextBlock Text="THREE SMALL STEPS" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,16"/>
+    <TextBlock Text="1   Start dragging a photo" FontSize="17" Margin="0,0,0,7"/>
+    <TextBlock Text="Use our sample. Your personal files are not needed." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="24,0,0,18"/>
+    <TextBlock x:Name="ShortcutStep" FontSize="17" TextWrapping="Wrap" Margin="0,0,0,7"/>
+    <TextBlock Text="Release the key while you keep holding the mouse." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="24,0,0,18"/>
+    <TextBlock Text="3   Drop onto an action" FontSize="17" Margin="0,0,0,7"/>
+    <TextBlock Text="We'll choose WebP and open the finished copy. The original stays safe." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" Margin="24,0,0,0"/>
+   </StackPanel></Border>
+   <TextBlock Text="When you're ready: Convert changes formats. Tools edits files and runs saved actions. Actions organizes files. Print lets you choose a printer and preview PDFs or photos before sending." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="13" LineHeight="21" Margin="0,0,0,12"/>
+  </StackPanel></ScrollViewer>
+  <StackPanel Grid.Row="2" Margin="0,18,0,0">
+   <WrapPanel><Button Content="Show me on the wheel" Click="Watch_Click" IsDefault="True" Style="{StaticResource PrimaryButton}" Margin="0,0,8,8"/><Button Content="Try it myself" Click="Practice_Click" Margin="0,0,0,8"/></WrapPanel>
+   <DockPanel><Button Content="Later" Click="Later_Click" HorizontalAlignment="Left" Padding="10,6"/><Button Content="Use my own files" Click="Choose_Click" HorizontalAlignment="Right" Padding="10,6"/></DockPanel>
+  </StackPanel>
+ </Grid>
+</Window>

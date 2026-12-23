@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a reproducible problem using synthetic files.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App and Windows versions
+      placeholder: Fliquora 1.5.3, Windows 11 build ..., display scaling ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include file format, selected operation and entry point (Explorer drag, context menu, wheel or shelf).
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Redact personal paths. Do not attach private documents, full logs or sensitive screenshots.
+    validations:
+      required: true

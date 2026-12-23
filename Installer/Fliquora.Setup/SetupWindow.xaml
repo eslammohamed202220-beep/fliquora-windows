@@ -1,0 +1,16 @@
+<Window x:Class="Fliquora.Setup.SetupWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Fliquora Setup" Width="560" Height="610" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Background="{DynamicResource SurfaceBrush}">
+ <Grid Margin="32,28"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,24"><StackPanel Orientation="Horizontal" Margin="0,0,0,22"><Ellipse Width="11" Height="11" Fill="{DynamicResource AccentBrush}" Margin="0,0,10,0"/><TextBlock x:Name="VersionLabel" Text="FLIQUORA" Foreground="{DynamicResource MutedBrush}" FontWeight="SemiBold" FontSize="12"/></StackPanel><TextBlock x:Name="Heading" Text="A smoother way&#10;with your files." FontSize="32" FontWeight="SemiBold"/><TextBlock x:Name="Description" Text="Install for your Windows account. Offline recipes, file tools and a short animated guide to get you started." TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}" FontSize="13" LineHeight="21" Margin="0,14,0,0"/></StackPanel>
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel><Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="Installation folder" FontWeight="SemiBold"/><TextBlock x:Name="LocationText" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/></StackPanel></Border>
+   <StackPanel x:Name="OptionsPanel"><CheckBox x:Name="DesktopCheck" Content="Create a desktop shortcut" IsChecked="True"/><CheckBox x:Name="ContextCheck" Content="Show in the Explorer context menu" IsChecked="True"/><CheckBox x:Name="StartupCheck" Content="Launch when I sign in" IsChecked="False"/></StackPanel>
+   <StackPanel x:Name="LicensePanel" Margin="0,10,0,0">
+    <Button Content="Read Fliquora license" Click="ViewLicense_Click" HorizontalAlignment="Left" Padding="8,4" FontSize="12"/>
+    <CheckBox x:Name="AgreementCheck" Margin="0,8,0,0"><TextBlock Text="I accept the Fliquora license. Third-party components retain their own licenses." TextWrapping="Wrap" FontSize="12"/></CheckBox>
+   </StackPanel>
+   <TextBlock x:Name="StatusText" Text="Your preferences and original files are preserved during upgrades." Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" FontSize="12" Margin="0,16,0,12"/>
+   <ProgressBar x:Name="Progress" Height="4" Maximum="100" Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed"/>
+  </StackPanel></ScrollViewer>
+  <Grid Grid.Row="2" Margin="0,18,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="Footnote" Text="Per-user installation · no administrator access" Foreground="{DynamicResource MutedBrush}" FontSize="11" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/><Button x:Name="InstallButton" Grid.Column="1" Content="Install Fliquora" Click="Install_Click" Style="{StaticResource PrimaryButton}" IsDefault="True"/></Grid>
+ </Grid>
+</Window>
+

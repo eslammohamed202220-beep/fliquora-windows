@@ -1,0 +1,3 @@
+HEIC decoding test fixture: `examples/example.heic` from https://github.com/strukturag/libheif (downloaded 2026-10-19). Used only by tests; not included in the application package. The libheif repository contains its upstream licensing and sample attribution. No HEIC encoder is bundled: image tools produce PNG copies for HEIC sources.
+
+The upstream examples directory's unmodified COPYING text is included as `libheif-EXAMPLES-LICENSE.txt` (retrieved 2026-10-20 from https://raw.githubusercontent.com/strukturag/libheif/master/examples/COPYING). This does not relicense third-party material under the application's own copyright. Review fixture provenance along with the rest of the release dependency inventory.

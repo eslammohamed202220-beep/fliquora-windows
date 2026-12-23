@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fliquora.Core/Fliquora.Core.csproj" />
+    <Project Path="src/Fliquora.Setup.Core/Fliquora.Setup.Core.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Fliquora.Tests/Fliquora.Tests.csproj" />
+    <Project Path="test/Fliquora.Desktop.Tests/Fliquora.Desktop.Tests.csproj" />
+  </Folder>
+  <Project Path="Fliquora.Desktop.csproj" />
+  <Project Path="Installer/Fliquora.Setup/Fliquora.Setup.csproj" />
+</Solution>

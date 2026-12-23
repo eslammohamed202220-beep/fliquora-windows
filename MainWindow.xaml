@@ -1,0 +1,54 @@
+<Window x:Class="Fliquora.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:Fliquora.Desktop.UI"
+ Title="Fliquora" Width="464" Height="568" WindowStyle="None" AllowsTransparency="True" Background="Transparent" Topmost="True" ShowActivated="False" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" AllowDrop="True"
+ PreviewDragOver="Window_PreviewDragOver" PreviewDragLeave="Window_PreviewDragLeave" Drop="Window_Drop" MouseMove="Window_MouseMove" MouseLeave="Window_MouseLeave" PreviewKeyDown="Window_PreviewKeyDown" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+ <Grid x:Name="RootLayout">
+  <Border x:Name="WheelHeader" Height="44" Width="404" VerticalAlignment="Top" Margin="0,8,0,0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="14" MouseLeftButtonDown="Header_DragMove">
+   <Grid Margin="14,0,7,0">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Image Source="/Assets/fliquora.png" Width="25" Height="25" Margin="0,0,9,0"/><TextBlock Text="Fliquora" FontSize="14" FontWeight="SemiBold"/><TextBlock x:Name="SelectionCount" Text="" Foreground="{DynamicResource MutedBrush}" Margin="8,1,0,0" FontSize="11"/></StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button Style="{StaticResource IconButton}" Click="PickFiles_Click" ToolTip="Choose files" AutomationProperties.Name="Choose files"><ui:Icon Kind="plus" Stroke="{DynamicResource MutedBrush}"/></Button>
+     <Button Style="{StaticResource IconButton}" Click="Shelf_Click" ToolTip="File shelf" AutomationProperties.Name="File shelf"><ui:Icon Kind="shelf" Stroke="{DynamicResource MutedBrush}"/></Button>
+     <Button Style="{StaticResource IconButton}" Click="Workflows_Click" ToolTip="Saved actions, automatic folders and wheel customization" AutomationProperties.Name="Saved actions and folders"><ui:Icon Kind="workflow" Stroke="{DynamicResource MutedBrush}"/></Button>
+     <Button Style="{StaticResource IconButton}" Click="Activity_Click" ToolTip="Activity • Ctrl+J" AutomationProperties.Name="Activity"><ui:Icon Kind="activity" Stroke="{DynamicResource MutedBrush}"/></Button>
+     <Button Style="{StaticResource IconButton}" Click="Settings_Click" ToolTip="Preferences" AutomationProperties.Name="Preferences"><ui:Icon Kind="settings" Stroke="{DynamicResource MutedBrush}"/></Button>
+     <Button Style="{StaticResource IconButton}" Click="Close_Click" ToolTip="Hide • Esc" AutomationProperties.Name="Hide wheel"><ui:Icon Kind="close" Stroke="{DynamicResource MutedBrush}"/></Button>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Border x:Name="WheelTabs" Width="374" Height="44" VerticalAlignment="Top" Margin="0,62,0,0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="13" Padding="4">
+   <UniformGrid Columns="4">
+    <Button x:Name="BtnConvert" Style="{StaticResource ModeButton}" Tag="Conversions" Click="Mode_Click" AutomationProperties.Name="Conversions"><StackPanel Orientation="Horizontal"><ui:Icon Kind="convert" Width="15" Height="15" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0,0,6,0"/><TextBlock Text="Convert" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/></StackPanel></Button>
+    <Button x:Name="BtnTools" Style="{StaticResource ModeButton}" Tag="Tools" Click="Mode_Click" AutomationProperties.Name="Editing tools"><StackPanel Orientation="Horizontal"><ui:Icon Kind="tools" Width="15" Height="15" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0,0,6,0"/><TextBlock Text="Tools" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/></StackPanel></Button>
+    <Button x:Name="BtnActions" Style="{StaticResource ModeButton}" Tag="Actions" Click="Mode_Click" AutomationProperties.Name="File actions"><StackPanel Orientation="Horizontal"><ui:Icon Kind="actions" Width="15" Height="15" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0,0,6,0"/><TextBlock Text="Actions" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/></StackPanel></Button>
+    <Button x:Name="BtnPrint" Style="{StaticResource ModeButton}" Tag="Print" Click="Mode_Click" AutomationProperties.Name="Printing"><StackPanel Orientation="Horizontal"><ui:Icon Kind="print" Width="15" Height="15" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" Margin="0,0,6,0"/><TextBlock Text="Print" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/></StackPanel></Button>
+   </UniformGrid>
+  </Border>
+  <Grid x:Name="WheelSurface" Width="360" Height="360" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,116,0,0">
+   <Ellipse Fill="{DynamicResource SurfaceBrush}" Stroke="{DynamicResource BorderBrush}" StrokeThickness="1"><Ellipse.Effect><DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.22"/></Ellipse.Effect></Ellipse>
+   <Canvas x:Name="PetalCanvas" Width="360" Height="360" Background="Transparent"/>
+   <Border x:Name="CenterBadge" Width="130" Height="130" CornerRadius="65" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" IsHitTestVisible="False">
+    <StackPanel VerticalAlignment="Center" Margin="10,0">
+     <Border x:Name="PreviewFrame" Width="42" Height="36" CornerRadius="5" ClipToBounds="True" HorizontalAlignment="Center" Visibility="Collapsed" Margin="0,0,0,6"><Image x:Name="FilePreview" Stretch="UniformToFill"/></Border>
+     <ui:Icon x:Name="CenterGlyph" Kind="plus" Width="24" Height="24" Stroke="{DynamicResource AccentBrush}" Margin="0,0,0,7"/>
+     <TextBlock x:Name="CenterIcon" Visibility="Collapsed"/>
+     <TextBlock x:Name="CenterTitle" Text="Drop files" FontSize="13" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     <TextBlock x:Name="CenterSub" Text="or choose with +" FontSize="12" Height="20" LineHeight="20" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource MutedBrush}" TextAlignment="Center" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Border x:Name="WheelFooter" Width="404" Height="70" VerticalAlignment="Bottom" Margin="0,0,0,8" CornerRadius="13" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+   <Grid Margin="15,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel VerticalAlignment="Center"><TextBlock x:Name="ContextTitle" Text="A little less file work." FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="BottomStatus" Text="Drag files here, then choose an action." FontSize="11.5" Foreground="{DynamicResource MutedBrush}" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/></StackPanel>
+    <StackPanel x:Name="PageControls" Grid.Column="1" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed">
+     <Button Style="{StaticResource IconButton}" Click="PreviousPage_Click" DragOver="PreviousPage_DragOver" DragLeave="Page_DragLeave" AllowDrop="True" ToolTip="Previous actions • hover while dragging" AutomationProperties.Name="Previous actions"><ui:Icon Kind="back" Stroke="{DynamicResource MutedBrush}"/></Button>
+     <TextBlock x:Name="PageLabel" VerticalAlignment="Center" FontSize="11" Foreground="{DynamicResource MutedBrush}" Margin="3,0"/>
+     <Button Style="{StaticResource IconButton}" Click="NextPage_Click" DragOver="NextPage_DragOver" DragLeave="Page_DragLeave" AllowDrop="True" ToolTip="More actions • hover while dragging" AutomationProperties.Name="More actions"><ui:Icon Kind="next" Stroke="{DynamicResource MutedBrush}"/></Button>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Canvas x:Name="GuideLayer" Visibility="Collapsed" IsHitTestVisible="False" ClipToBounds="True">
+   <Path x:Name="GuidePointer" Data="M0,0 L0,28 L7,21 L13,32 L18,29 L12,18 L22,18 Z" Fill="{DynamicResource AccentBrush}" Stroke="White" StrokeThickness="1.4"/>
+  </Canvas>
+ </Grid>
+</Window>
+
